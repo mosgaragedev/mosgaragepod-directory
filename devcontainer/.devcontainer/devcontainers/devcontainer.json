@@ -1,0 +1,41 @@
+services:
+  project-a-node-js:
+    image: mcr.microsoft.com/devcontainers/base:latest
+    volumes:
+      - ..:/workspaces:cached
+    ports:
+      - "8001:8000"
+    command: sleep infinity
+
+  project-b-node-js:
+    image: mcr.microsoft.com/devcontainers/base:latest
+    volumes:
+      - ..:/workspaces:cached
+    ports:
+      - "8002:8000"
+    depends_on:
+      - postgres
+
+  project-c-python:
+    image: mcr.microsoft.com/devcontainers/base:latest
+    volumes:
+      - ..:/workspaces:cached
+    ports:
+      - "8003:8000"
+    depends_on:
+      - postgres
+
+  project-d-go-lang:
+    image: mcr.microsoft.com/devcontainers/base:latest
+    volumes:
+      - ..:/workspaces:cached
+    ports:
+      - "8004:8000"
+
+  postgres:
+    image: postgres:latest
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:

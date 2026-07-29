@@ -1,0 +1,56 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	ignorecase = true
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[submodule]
+	active = .
+[remote "origin"]
+	url = https://github.com/mosgaragedev/basedevcontainer.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
+	vscode-merge-base = origin/main
+[user]
+	email = 277760424+mosgaragedev@users.noreply.github.com
+	signingkey = 4849B92BF872CC5EB319EFE20D686411D0208C30
+	name =
+	user = mosgaragedev
+
+[github]
+        user = mosgaragedev
+        token = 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
+[push]
+	autoSetupRemote = true
+	followTags = true
+[fetch]
+	prune = true
+	pruneTags = true
+	all = true
+[rebase]
+	autoSquash = true
+	updateRefs = true
+[safe]
+	directory = /home/Mosgarage/workspace
+	directory = /home/Mosgarage/workspace/basedevcontainer
+	directory = /home/Mosgarage/workspace/basedevcontainer/.git
+	directory = /home/Mosgarage/workspace/.env
+	directory = /C:/Users/igewe/vscode-remote-wsl
+	directory = /C:/Users/igewe/vscode-remote-wsl/basedevcontainer
+	directory = /C:/Users/igewe/vscode-remote-wsl/basedevcontainer/.env
+	directory = /home/ubuntu/localhost/.config
+	directory = C:/Users/igewe/vscode-remote-wsl/basedevcontainer/.vscode/.gitconfig
+	directory = D:/Microsoft/mosgarage/devcontainers/mosgarage-ubuntu
+	directory = C:/Users/igewe/homedev/dev/devcontainers/ubuntu-devcontainer
+	directory = D:/Microsoft/.vscode-server-insiders
+	directory = C:/Users/igewe/homedev/dev
+	directory = C:/Users/igewe/homedev/Mosgarage-Dev-Cloud
+	directory = C:/Users/igewe/homedev/win-dev-home
+	directory = C:/Users/igewe/vscode-remote-wsl

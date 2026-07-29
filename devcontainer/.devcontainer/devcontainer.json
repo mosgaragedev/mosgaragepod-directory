@@ -1,0 +1,47 @@
+{
+    "name": "Mosgarage-Devcontainer",
+    "context": "..",
+    "dockerFile": "../Dockerfile",
+    "features": {
+        "ghcr.io/devcontainers/features/docker-outside-of-docker": {},
+        "ghcr.io/devcontainers/features/go:1": {},
+        "ghcr.io/meaningful-ooo/devcontainer-features/homebrew:2": {},
+        "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {},
+        "ghcr.io/devcontainers-contrib/features/kubectx-kubens:1": {},
+        "ghcr.io/rio/features/k9s:1": {},
+        "ghcr.io/devcontainers/features/nix:1": {},
+        "ghcr.io/devcontainers/features/node:1": {},
+        "ghcr.io/devcontainers-contrib/features/pre-commit:2": {},
+        "ghcr.io/devcontainers/features/python:1": {},
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+        "ghcr.io/devcontainers/features/github-cli:1": {},
+        "ghcr.io/devcontainers/features/powershell:1": {},
+        "ghcr.io/azure/azure-dev/azd:0": {}
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "editorconfig.editorconfig",
+                "davidanson.vscode-markdownlint",
+                "timonwong.shellcheck",
+                "redhat.vscode-yaml",
+                "eamodio.gitlens",
+                "ms-azuretools.vscode-docker",
+                "GitHub.copilot",
+                "GitHub.copilot-chat",
+                "ms-dotnettools.csdevkit",
+                "Kingleo.qwen",
+                "Vue.volar"
+            ]
+        }
+    },
+    "postCreateCommand": "/usr/local/bin/setup-container",
+    "remoteUser": "mosgarage",
+    "remoteEnv": {
+        "HOST_HOME": "/home/mosgarage/"
+    },
+    "mounts": [
+        "source=/D:/WSL/Workspaces,target=/home/mosgarage/workspace,type=bind,readonly"
+    ]
+    "forwardPorts": [5000, 3000, 8000, 10000],
+}
